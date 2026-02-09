@@ -1,99 +1,73 @@
 //Nimi: Aida Liukkonen
-//Päivämäärä: 2.2.2026
-//Tehtävä: viikko4
-
+//Päivämäärä: 9.2.2026
+//Tehtävä: V5T1
 
 package main;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class App {
-
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Syötä pelaajan nimi:");
-        Player player = new Player(sc.nextLine());
+        System.out.println("Anna tehtaalle nimi:");
+        String factoryName = sc.nextLine();
 
-        Cave cave = new Cave(player);
+        Factory factory = new Factory(factoryName);
 
         boolean exit = false;
 
         while (!exit) {
-            System.out.println("1) Lisää luolaan hirviö");
-            System.out.println("2) Listaa hirviöt");
-            System.out.println("3) Hyökkää hirviöön");
-            System.out.println("4) Tallenna peli");
-            System.out.println("5) Lataa peli");
-            System.out.println("0) Lopeta peli");
+            System.out.println("1) Lisää kone");
+            System.out.println("2) Listaa kaikki koneet");
+            System.out.println("0) Lopeta ohjelma");
 
-            int i = Integer.parseInt(sc.nextLine());
+            String input = sc.nextLine();
+            int i = Integer.parseInt(input);
 
             switch (i) {
 
                 case 1:
-                    System.out.println("Anna hirviön tyyppi:");
+                    System.out.println("Anna koneen tyyppi:");
                     String type = sc.nextLine();
-                    System.out.println("Anna hirviön elämän määrä numerona:");
-                    int hp = Integer.parseInt(sc.nextLine());
 
-                    cave.addMonster(new Monster(type, hp));
+                    System.out.println("Anna koneen malli:");
+                    String model = sc.nextLine();
+
+                    System.out.println("Anna työntekijän nimi:");
+                    String workerName = sc.nextLine();
+
+                    System.out.println("Anna työntekijän ammattinimike:");
+                    String workerRole = sc.nextLine();
+
+                    Worker worker = new Worker(workerName, workerRole);
+                    Machine machine = new Machine(type, model, worker);
+
+                    factory.addMachine(machine);
+
+                    System.out.println("Kone lisätty!");
                     break;
 
                 case 2:
-                    if (cave.monsterCount() == 0) {
-                        cave.listMonsters();   // tulostaa "Luola on tyhjä."
-                    } else {
-                        System.out.println("Luolan hirviöt:");
-                        cave.listMonsters();
-                    }
-                    break;
+                    System.out.println("Tehtaasta " + factory.getName() + " löytyy seuraavat koneet:");
 
+                    ArrayList<Machine> machines = factory.getMachines();
 
-                case 3:
-                    if (cave.monsterCount() == 0) {
-                        System.out.println("Luola on tyhjä.");
-                        break;
-                    }
-
-                    System.out.println("Valitse hirviö, johon hyökätä:");
-                    cave.listMonsters();
-
-                    int idx = Integer.parseInt(sc.nextLine()) - 1;
-
-                    Monster target = cave.getMonster(idx);
-
-                    System.out.println(player.getName() + " hyökkää " + target.getName() + " hirviöön!");
-
-                    boolean died = cave.player.attack(target);
-
-                    if (died) {
-                        System.out.println(target.getName() + " on kuollut!");
-                        cave.removeMonster(idx);
-                    }
-                    break;
-
-                case 4:
-                    System.out.println("Anna tiedoston nimi, johon peli tallentaa:");
-                    SaveLoad.save(cave, sc.nextLine());
-                    break;
-
-                case 5:
-                    System.out.println("Anna tiedoston nimi, josta peli ladataan:");
-                    Cave loaded = SaveLoad.load(sc.nextLine());
-                    if (loaded != null) {
-                        cave = loaded;
+                    for (Machine m : machines) {
+                        System.out.println(m.getMachineDetails());
+                        System.out.println();
                     }
                     break;
 
                 case 0:
-                    System.out.println("Peli päättyy. Kiitos pelaamisesta!");
+                    System.out.println("Kiitos ohjelman käytöstä.");
                     exit = true;
                     break;
 
                 default:
-                    System.out.println("Syöte oli väärä.");
+                    System.out.println("Syöte oli väärä");
                     break;
             }
         }
