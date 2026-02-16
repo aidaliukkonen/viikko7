@@ -23,18 +23,18 @@ public class App {
             System.out.println("0) Lopeta ohjelma");
 
             String input = sc.nextLine();
-            int choice = Integer.parseInt(input);
+            int i = Integer.parseInt(input);
 
-            switch (choice) {
+            switch (i) {
 
                 case 1:
                     System.out.println("Minkä soittimen haluat lisätä? 1) Kitara, 2) Viulu, 3) Rummut");
                     int type = Integer.parseInt(sc.nextLine());
 
                     if (type < 1 || type > 3) {
-                        System.out.println("Virheellinen soitinvalinta.");
-                        break;
-                    }
+                    System.out.println("Virheellinen soitinvalinta.");
+                    break; 
+                    }   
 
                     System.out.println("Anna valmistajan nimi:");
                     String manufacturer = sc.nextLine();
@@ -52,6 +52,7 @@ public class App {
 
                     System.out.println("Soitin lisätty listaan!");
                     break;
+
 
                 case 2:
                     if (instruments.isEmpty()) {
