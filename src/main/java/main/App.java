@@ -1,6 +1,6 @@
 //Nimi: Aida Liukkonen
-//Päivämäärä: 9.2.2026
-//Tehtävä: V5T1
+//Päivämäärä: 16.2.2026
+//Tehtävä: Viikko6
 
 package main;
 
@@ -11,56 +11,73 @@ public class App {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
-
-        System.out.println("Anna tehtaalle nimi:");
-        String factoryName = sc.nextLine();
-
-        Factory factory = new Factory(factoryName);
+        ArrayList<Instrument> instruments = new ArrayList<>();
 
         boolean exit = false;
 
         while (!exit) {
-            System.out.println("1) Lisää kone");
-            System.out.println("2) Listaa kaikki koneet");
+            System.out.println("1) Lisää soitin");
+            System.out.println("2) Listaa soittimet");
+            System.out.println("3) Viritä kielisoittimet");
+            System.out.println("4) Soita rumpuja");
             System.out.println("0) Lopeta ohjelma");
 
             String input = sc.nextLine();
-            int i = Integer.parseInt(input);
+            int choice = Integer.parseInt(input);
 
-            switch (i) {
+            switch (choice) {
 
                 case 1:
-                    System.out.println("Anna koneen tyyppi:");
-                    String type = sc.nextLine();
+                    System.out.println("Minkä soittimen haluat lisätä? 1) Kitara, 2) Viulu, 3) Rummut");
+                    int type = Integer.parseInt(sc.nextLine());
 
-                    System.out.println("Anna koneen malli:");
-                    String model = sc.nextLine();
+                    if (type < 1 || type > 3) {
+                        System.out.println("Virheellinen soitinvalinta.");
+                        break;
+                    }
 
-                    System.out.println("Anna työntekijän nimi:");
-                    String workerName = sc.nextLine();
+                    System.out.println("Anna valmistajan nimi:");
+                    String manufacturer = sc.nextLine();
 
-                    System.out.println("Anna työntekijän ammattinimike:");
-                    String workerRole = sc.nextLine();
+                    System.out.println("Anna hinta euroina:");
+                    int price = Integer.parseInt(sc.nextLine());
 
-                    Worker worker = new Worker(workerName, workerRole);
-                    Machine machine = new Machine(type, model, worker);
+                    if (type == 1) {
+                        instruments.add(new Guitar(manufacturer, price));
+                    } else if (type == 2) {
+                        instruments.add(new Violin(manufacturer, price));
+                    } else {
+                        instruments.add(new Drum(manufacturer, price));
+                    }
 
-                    factory.addMachine(machine);
-
-                    System.out.println("Kone lisätty!");
+                    System.out.println("Soitin lisätty listaan!");
                     break;
 
                 case 2:
-                    System.out.println("Tehtaasta " + factory.getName() + " löytyy seuraavat koneet:");
-
-                    ArrayList<Machine> machines = factory.getMachines();
-
-                    for (Machine m : machines) {
-                        System.out.println(m.getMachineDetails());
-                        System.out.println();
+                    if (instruments.isEmpty()) {
+                        System.out.println("Ei lisättyjä soittimia.");
+                    } else {
+                        for (Instrument inst : instruments) {
+                            System.out.println(inst.getDetails());
+                        }
                     }
                     break;
 
+                case 3:
+                    for (Instrument inst : instruments) {
+                        if (inst instanceof StringInstrument) {
+                            ((StringInstrument) inst).tune();
+                        }
+                    }
+                    break;
+
+                case 4:
+                    for (Instrument inst : instruments) {
+                        if (inst instanceof Drum) {
+                            ((Drum) inst).playBeat();
+                        }
+                    }
+                    break;
                 case 0:
                     System.out.println("Kiitos ohjelman käytöstä.");
                     exit = true;
