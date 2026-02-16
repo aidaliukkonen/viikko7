@@ -28,30 +28,30 @@ public class App {
             switch (i) {
 
                 case 1:
-                    System.out.println("Minkä soittimen haluat lisätä? 1) Kitara, 2) Viulu, 3) Rummut");
-                    int type = Integer.parseInt(sc.nextLine());
+                System.out.println("Minkä soittimen haluat lisätä? 1) Kitara, 2) Viulu, 3) Rummut");
+                int type = Integer.parseInt(sc.nextLine());
 
-                    if (type < 1 || type > 3) {
+                System.out.println("Anna valmistajan nimi:");
+                String manufacturer = sc.nextLine();
+
+                System.out.println("Anna hinta euroina:");
+                int price = Integer.parseInt(sc.nextLine());
+
+                if (type < 1 || type > 3) {
                     System.out.println("Virheellinen soitinvalinta.");
-                    break; 
-                    }   
-
-                    System.out.println("Anna valmistajan nimi:");
-                    String manufacturer = sc.nextLine();
-
-                    System.out.println("Anna hinta euroina:");
-                    int price = Integer.parseInt(sc.nextLine());
-
-                    if (type == 1) {
-                        instruments.add(new Guitar(manufacturer, price));
-                    } else if (type == 2) {
-                        instruments.add(new Violin(manufacturer, price));
-                    } else {
-                        instruments.add(new Drum(manufacturer, price));
-                    }
-
-                    System.out.println("Soitin lisätty listaan!");
                     break;
+                }
+
+                if (type == 1) {
+                    instruments.add(new Guitar(manufacturer, price));
+                } else if (type == 2) {
+                    instruments.add(new Violin(manufacturer, price));
+                } else {
+                    instruments.add(new Drum(manufacturer, price));
+                }
+
+                System.out.println("Soitin lisätty listaan!");
+                break;
 
 
                 case 2:
